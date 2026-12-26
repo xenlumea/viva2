@@ -1,0 +1,13 @@
+.input-customizado,
+select {
+    width: 250px;
+}
+
+.label-customizado {
+    width: 80px;
+    text-align: right;
+}
+
+.largura-botao {
+    width: 100px;
+}

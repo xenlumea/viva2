@@ -1,0 +1,11 @@
+a {
+    text-align: center;
+}
+
+#link-container a img {
+    max-width: 100px;
+}
+
+#link-container a:hover {
+    color: #000;
+}

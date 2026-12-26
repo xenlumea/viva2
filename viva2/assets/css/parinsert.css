@@ -1,0 +1,12 @@
+input,
+select {
+    width: 250px;
+}
+
+label {
+    text-align: right;
+}
+
+.largura-botao {
+    width: 100px;
+}
