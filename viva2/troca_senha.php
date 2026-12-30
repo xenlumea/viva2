@@ -42,7 +42,7 @@ if (isset($_POST['submit'])) {
         $erros_array[] = "O campo de confirmação não confere com a nova senha!";
     }
 
-    unset($result_senha, $result["senha"],   $nova_senha2, $senha_atual_informada);
+    unset($result_senha, $result["senha"], $nova_senha2, $senha_atual_informada);
 
     if (count($erros_array) == 0) {
         $nova_senha_hash = password_hash($nova_senha1, PASSWORD_DEFAULT);
