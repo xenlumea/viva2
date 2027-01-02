@@ -36,8 +36,19 @@ class ColaboradorDAO implements ColaboradorDAOInterface
         return $colaboradores;
     }
 
-    public function selectById()
+    public function selectById($id): Colaborador | null
     {
+        $steatement = $this->pdo->prepare('SELECT * FROM colaborador WHERE ID = :id ');
+        $steatement->bindParam(":id", $id);
+        $steatement->execute();
+
+        $dados = $steatement->fetch(PDO::FETCH_ASSOC);
+
+        if (count($dados) > 0) {
+            return $this->buildColaborador($dados);
+        } else {
+            return null;
+        }
     }
     public function selectByEmail(string $email): Colaborador|null
     {
@@ -55,7 +66,7 @@ class ColaboradorDAO implements ColaboradorDAOInterface
         }
     }
 
-    public function selectByNomeOrEmail( string $nome , string $email): array
+    public function selectByNomeOrEmail(string $nome, string $email): array
     {
         $nome = "%{$nome}%";
         $email = "%{$email}%";
@@ -73,16 +84,22 @@ class ColaboradorDAO implements ColaboradorDAOInterface
             $colaboradores[] = $this->buildColaborador($dados);
         }
         return $colaboradores;
-
     }
 
-    public function create()
+    public function insert(Colaborador $colaborador): Colaborador | null
     {
+
+        $query = "insert into colaborador (nome,email,master,senha) values (:nome , :email , :master , :senha) ";
+        $steatement = $this->pdo->prepare($query);
+        $steatement->bindParam(":nome", $colaborador->nome);
+        $steatement->bindParam(":email", $colaborador->email);
+        $steatement->bindParam(":master", $colaborador->master);
+        $steatement->bindParam(":senha", $colaborador->senha);
+        $steatement->execute();
+
+        $lastInsertedId = $this->pdo->lastInsertId();
+        return $this->selectById($lastInsertedId);
     }
-    public function update()
-    {
-    }
-    public function delete()
-    {
-    }
+    public function update() {}
+    public function delete() {}
 }

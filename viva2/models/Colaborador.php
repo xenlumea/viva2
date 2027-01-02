@@ -2,7 +2,7 @@
 
 class Colaborador
 {
-    public $id;
+    public $id = null;
     public $nome;
     public $email;
     public $senha;
@@ -13,9 +13,9 @@ class Colaborador
 interface ColaboradorDAOInterface
 {
     public function buildColaborador(array $dados): Colaborador;
-    public function create();
+    public function insert(Colaborador $colaborador): Colaborador | null;
     public function selectAll(): array;
-    public function selectById();
+    public function selectById($id): Colaborador | null;
     public function selectByEmail(string $email): Colaborador|null;
     public function selectByNomeOrEmail(string $nome, string $email): array;
     public function update();

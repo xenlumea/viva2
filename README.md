@@ -10,3 +10,6 @@ Tecnologias e recursos utilizados:
 - Bootstrap
 - PDO
 - password_hash
+- POO
+- DAO
+- Model
